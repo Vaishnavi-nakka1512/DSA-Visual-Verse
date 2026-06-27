@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>DSA VisualVerse</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body data-theme="dark">
+
+<header class="topnav">
+  <div class="topnav-logo"><span class="logo-icon">◈</span><span class="logo-text">DSA <strong>VisualVerse</strong></span></div>
+  <nav class="topnav-links">
+    <a href="#" class="nav-link active" data-page="home">Home</a>
+    <a href="#" class="nav-link" data-page="roadmap">Roadmap</a>
+    <a href="#" class="nav-link" data-page="compare">Compare</a>
+    <a href="#" class="nav-link" data-page="complexity">Complexity</a>
+  </nav>
+  <div class="topnav-actions">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><span class="theme-icon">🌙</span></button>
+  </div>
+</header>
+
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header"><span>Data Structures</span><button class="sidebar-toggle" id="sidebarToggle">☰</button></div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-group">
+        <div class="sidebar-group-label">Linear</div>
+        <button class="ds-btn" data-ds="array"><span class="ds-icon">▦</span><span class="ds-label">Array</span><span class="ds-tag">O(1)</span></button>
+        <button class="ds-btn" data-ds="linkedlist"><span class="ds-icon">⬡</span><span class="ds-label">Linked List</span><span class="ds-tag">O(n)</span></button>
+        <button class="ds-btn" data-ds="stack"><span class="ds-icon">⬛</span><span class="ds-label">Stack</span><span class="ds-tag">O(1)</span></button>
+        <button class="ds-btn" data-ds="queue"><span class="ds-icon">▷</span><span class="ds-label">Queue</span><span class="ds-tag">O(1)</span></button>
+        <button class="ds-btn" data-ds="hashtable"><span class="ds-icon">#</span><span class="ds-label">Hash Table</span><span class="ds-tag">O(1)</span></button>
+      </div>
+      <div class="sidebar-group">
+        <div class="sidebar-group-label">Non-Linear</div>
+        <button class="ds-btn" data-ds="tree"><span class="ds-icon">⬡</span><span class="ds-label">Tree / BST</span><span class="ds-tag">O(log n)</span></button>
+        <button class="ds-btn" data-ds="heap"><span class="ds-icon">△</span><span class="ds-label">Heap</span><span class="ds-tag">O(log n)</span></button>
+        <button class="ds-btn" data-ds="graph"><span class="ds-icon">◎</span><span class="ds-label">Graph</span><span class="ds-tag">O(V+E)</span></button>
+        <button class="ds-btn" data-ds="trie"><span class="ds-icon">T</span><span class="ds-label">Trie</span><span class="ds-tag">O(m)</span></button>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="main-content" id="mainContent">
+
+    <!-- HOME -->
+    <section class="page" id="page-home">
+      <div class="hero">
+        <div class="hero-text">
+          <div class="hero-badge">✦ Interactive Learning Platform</div>
+          <h1 class="hero-title">Master Data Structures<br/><span class="gradient-text">Through Visualization</span></h1>
+          <p class="hero-sub">Click any data structure in the sidebar to explore interactive simulations with step-by-step animations.</p>
+          <div class="hero-btns">
+            <button class="btn-primary" onclick="loadDS('array')">Start with Arrays →</button>
+            <button class="btn-ghost" onclick="showPage('roadmap')">View Roadmap</button>
+          </div>
+        </div>
+        <div class="hero-visual"><canvas id="heroCanvas" width="420" height="300"></canvas></div>
+      </div>
+      <div class="cards-grid">
+        <div class="info-card" onclick="loadDS('array')"><div class="card-icon">▦</div><h3>Array</h3><p>Contiguous memory with O(1) random access.</p><span class="card-arrow">→</span></div>
+        <div class="info-card" onclick="loadDS('linkedlist')"><div class="card-icon">⬡</div><h3>Linked List</h3><p>Dynamic nodes connected via pointers.</p><span class="card-arrow">→</span></div>
+        <div class="info-card" onclick="loadDS('stack')"><div class="card-icon">⬛</div><h3>Stack</h3><p>LIFO structure — set max size & test overflow.</p><span class="card-arrow">→</span></div>
+        <div class="info-card" onclick="loadDS('queue')"><div class="card-icon">▷</div><h3>Queue</h3><p>FIFO — set max size & test overflow/underflow.</p><span class="card-arrow">→</span></div>
+        <div class="info-card" onclick="loadDS('tree')"><div class="card-icon">⬡</div><h3>Tree / BST</h3><p>Hierarchical structure, O(log n) ops.</p><span class="card-arrow">→</span></div>
+        <div class="info-card" onclick="loadDS('graph')"><div class="card-icon">◎</div><h3>Graph</h3><p>Vertices and edges modeling networks.</p><span class="card-arrow">→</span></div>
+        <div class="info-card" onclick="loadDS('hashtable')"><div class="card-icon">#</div><h3>Hash Table</h3><p>Key-value store, O(1) average lookup.</p><span class="card-arrow">→</span></div>
+        <div class="info-card" onclick="loadDS('heap')"><div class="card-icon">△</div><h3>Heap</h3><p>Priority-based complete binary tree.</p><span class="card-arrow">→</span></div>
+      </div>
+    </section>
+
+    <!-- DS MODULE -->
+    <section class="page hidden" id="page-ds">
+      <div class="module-header">
+        <button class="back-btn" onclick="showPage('home')">← Back</button>
+        <div class="module-title-wrap">
+          <h2 class="module-title" id="moduleTitle">Array</h2>
+          <span class="module-subtitle" id="moduleSubtitle">Linear Data Structure</span>
+        </div>
+      </div>
+      <div class="module-layout">
+        <div class="module-left">
+          <div class="def-card">
+            <h3 class="def-title">Definition</h3>
+            <p class="def-text" id="defText"></p>
+            <div class="def-props" id="defProps"></div>
+          </div>
+          <div class="types-card">
+            <h3 class="types-title">Types — click to switch</h3>
+            <div class="types-list" id="typesList"></div>
+          </div>
+          <div class="complexity-mini" id="complexityMini"></div>
+          <div class="realworld-card" id="realworldCard"></div>
+        </div>
+        <div class="module-right">
+          <div class="viz-card">
+            <div class="viz-header">
+              <span class="viz-label" id="vizLabel">Visualization</span>
+              <div class="viz-controls">
+                <button class="ctrl-btn" id="ctrlReset" title="Reset">↺ Reset</button>
+                <select class="ctrl-speed" id="ctrlSpeed">
+                  <option value="1200">0.5×</option>
+                  <option value="700" selected>1×</option>
+                  <option value="350">2×</option>
+                </select>
+              </div>
+            </div>
+            <div class="size-bar" id="sizeBar" style="display:none">
+              <label class="size-label">Max Size:</label>
+              <input type="number" class="size-input" id="sizeInput" min="1" max="20" value="8"/>
+              <button class="size-set-btn" onclick="applyMaxSize()">Set</button>
+              <span class="size-info" id="sizeInfo"></span>
+            </div>
+            <div class="viz-stage" id="vizStage"></div>
+            <div class="viz-log" id="vizLog"><span class="log-placeholder">Operations will appear here…</span></div>
+          </div>
+          <div class="ops-card">
+            <h3 class="ops-title">Operations</h3>
+            <div class="ops-tabs" id="opsTabs"></div>
+            <div class="ops-form" id="opsForm"></div>
+            <div class="ops-result" id="opsResult"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="page hidden" id="page-roadmap">
+      <div class="page-header"><h2>DSA Roadmap</h2><p>A complete learning path</p></div>
+      <div class="roadmap-tree" id="roadmapTree"></div>
+    </section>
+
+    <!-- COMPARE -->
+    <section class="page hidden" id="page-compare">
+      <div class="page-header"><h2>Compare Structures</h2><p>Side-by-side complexity comparison</p></div>
+      <div class="compare-selector">
+        <select id="cmpA" class="cmp-select"></select>
+        <span class="vs-badge">VS</span>
+        <select id="cmpB" class="cmp-select"></select>
+        <button class="btn-primary" onclick="runCompare()">Compare</button>
+      </div>
+      <div class="compare-result" id="compareResult"></div>
+    </section>
+
+    <!-- COMPLEXITY -->
+    <section class="page hidden" id="page-complexity">
+      <div class="page-header"><h2>Complexity Reference</h2><p>Big-O for all structures</p></div>
+      <div class="complexity-grid" id="complexityGrid"></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
