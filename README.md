@@ -60,5 +60,5 @@ The main goal of DSA VisualVerse is to make Data Structures and Algorithms easie
 
 ## Contributions
 
-Contributions, suggestions, and improvements are always welcome!
+Contributions, suggestions,and improvements are always welcome!
 
